@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIE359 Midterm — Study Session</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --text2: #5a5a5a;
+  --text3: #8a8a8a;
+  --border: #e0e0e0;
+  --border-light: #f0f0f0;
+  --red: #c0392b;
+  --red-light: #fdf2f0;
+  --green: #1a7a4c;
+  --green-light: #f0faf5;
+  --teal: #1b5e6b;
+  --teal-light: #f0f8fa;
+  --orange: #d35400;
+  --orange-light: #fef6f0;
+  --purple: #6c3fa0;
+  --purple-light: #f4f0fa;
+  --blue: #2c5aa0;
+  --blue-light: #f0f4fa;
+  --surface: #fafafa;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Source Serif 4', 'Georgia', serif; background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+/* Top Bar */
+.topbar { position:fixed; top:0; left:0; right:0; z-index:100; background: white; border-bottom: 1px solid var(--border); padding: 10px 32px; display:flex; align-items:center; justify-content:space-between; }
+.topbar-left { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--text3); }
+.topbar-center { font-family: 'Inter', sans-serif; font-size: 11px; color: var(--text3); letter-spacing: 1px; text-transform: uppercase; }
+.timer-box { display:flex; align-items:center; gap:10px; }
+.timer { font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 600; color: var(--text); letter-spacing: 1px; }
+.timer.warning { color: var(--orange); }
+.timer.danger { color: var(--red); }
+.timer-btn { font-family:'Inter',sans-serif; padding: 5px 12px; border-radius: 4px; border: 1px solid var(--border); background: white; color: var(--text2); cursor:pointer; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:1px; transition: all 0.15s; }
+.timer-btn:hover { border-color: var(--text); color: var(--text); }
+.progress-strip { position:fixed; top:49px; left:0; right:0; height:2px; background: var(--border-light); z-index:99; }
+.progress-fill { height:100%; background: var(--red); transition: width 0.5s; }
+
+/* Container */
+.container { max-width: 780px; margin: 72px auto 60px; padding: 0 24px; }
+
+/* Dashboard */
+.dashboard { padding: 48px 0 32px; }
+.dash-label { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2.5px; color: var(--text3); margin-bottom: 8px; }
+.dash-title { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 900; line-height: 1.15; margin-bottom: 6px; }
+.dash-sub { color: var(--text2); font-size: 16px; margin-bottom: 36px; font-style: italic; }
+.divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+.divider-thick { border: none; border-top: 2.5px solid var(--text); margin: 24px 0; }
+.diamonds { text-align:center; color: var(--text3); font-size: 12px; letter-spacing: 12px; margin: 28px 0; }
+
+/* Module Grid */
+.module-grid { display:flex; flex-direction:column; gap:0; margin-bottom: 32px; border: 1px solid var(--border); border-radius: 2px; }
+.module-row { display:flex; align-items:center; padding: 16px 20px; cursor:pointer; transition: background 0.15s; border-bottom: 1px solid var(--border-light); }
+.module-row:last-child { border-bottom: none; }
+.module-row:hover { background: var(--surface); }
+.module-row.completed { background: var(--green-light); }
+.mod-icon { width: 32px; height: 32px; border-radius: 2px; display:flex; align-items:center; justify-content:center; font-family: 'Inter',sans-serif; font-size:11px; font-weight:700; margin-right: 16px; flex-shrink:0; }
+.mod-icon.m1 { background: #fdf2f0; color: var(--red); }
+.mod-icon.m2 { background: #f0f8fa; color: var(--teal); }
+.mod-icon.m3 { background: #fef6f0; color: var(--orange); }
+.mod-icon.m4 { background: #f4f0fa; color: var(--purple); }
+.mod-icon.m5 { background: #f0faf5; color: var(--green); }
+.mod-icon.m6 { background: #f0f4fa; color: var(--blue); }
+.mod-icon.m7 { background: #fdf2f0; color: var(--red); }
+.mod-icon.m8 { background: #f0f8fa; color: var(--teal); }
+.mod-icon.m9 { background: #fef6f0; color: var(--orange); }
+.mod-icon.m10 { background: #f4f0fa; color: var(--purple); }
+.mod-body { flex:1; }
+.mod-label { font-family:'Inter',sans-serif; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--text3); }
+.mod-title { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; margin-top:2px; }
+.mod-meta { font-family:'Inter',sans-serif; font-size:11px; color:var(--text3); margin-top:2px; }
+.mod-check { font-family:'Inter',sans-serif; font-size:11px; font-weight:600; color:var(--green); text-transform:uppercase; letter-spacing:1px; }
+.mod-pts { font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--text3); margin-left:12px; white-space:nowrap; }
+.start-btn { display:block; width:100%; padding: 14px; border:2px solid var(--text); background:var(--text); color:white; font-family:'Inter',sans-serif; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:2px; cursor:pointer; transition: all 0.15s; }
+.start-btn:hover { background:white; color:var(--text); }
+
+/* Module View */
+.module-view { display:none; }
+.module-view.active { display:block; }
+.mod-header { padding: 32px 0; }
+.back-btn { font-family:'Inter',sans-serif; font-size:12px; color:var(--text2); background:none; border:none; cursor:pointer; margin-bottom:16px; display:inline-block; }
+.back-btn:hover { color:var(--red); }
+.section-label { font-family:'Inter',sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:2.5px; color:var(--text3); margin-bottom:6px; }
+.section-title { font-family:'Playfair Display',serif; font-size:34px; font-weight:900; line-height:1.15; }
+.section-sub { color:var(--text2); font-style:italic; font-size:15px; margin-top:4px; }
+
+/* Concept Cards */
+.concept-group-label { font-family:'Inter',sans-serif; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:2.5px; color:var(--red); margin-bottom:14px; margin-top:32px; }
+.card { border:1px solid var(--border); padding:20px 22px; margin-bottom:12px; }
+.card h4 { font-family:'Playfair Display',serif; font-size:17px; font-weight:700; margin-bottom:8px; }
+.card p, .card li { font-size:14.5px; color:var(--text2); line-height:1.7; }
+.card ul, .card ol { padding-left:20px; }
+.card li { margin-bottom:3px; }
+.card strong { color:var(--text); }
+.card-trap { border-left: 3px solid var(--red); background: var(--red-light); }
+.card-trap h4 { color: var(--red); }
+.card-tip { border-left: 3px solid var(--green); background: var(--green-light); }
+.card-tip h4 { color: var(--green); }
+.card-case { border-left: 3px solid var(--teal); background: var(--teal-light); }
+.card-case h4 { color: var(--teal); }
+.formula-box { background: var(--surface); border: 1px solid var(--border); padding: 10px 14px; margin: 10px 0; font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; color: var(--teal); }
+.highlight { background: #fef3cd; padding: 1px 5px; font-weight: 600; }
+
+/* Tables inside cards */
+.sol-table { width:100%; border-collapse:collapse; margin:10px 0; font-size:13px; }
+.sol-table th, .sol-table td { border:1px solid var(--border); padding:6px 10px; }
+.sol-table th { background:var(--surface); font-family:'Inter',sans-serif; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--text3); text-align:center; }
+.sol-table td { font-size:13px; }
+.sol-table td:first-child { font-family:'Inter',sans-serif; }
+
+/* Problems */
+.problem-group-label { font-family:'Inter',sans-serif; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:2.5px; color:var(--orange); margin-bottom:14px; margin-top:36px; }
+.problem { border:1px solid var(--border); margin-bottom:14px; }
+.problem-header { padding:18px 22px; }
+.p-label { font-family:'Inter',sans-serif; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--orange); margin-bottom:6px; }
+.p-text { font-size:15px; line-height:1.75; }
+.p-text strong { color:var(--text); }
+.sol-toggle { padding:0 22px 8px; }
+.sol-btn { background:none; border:none; color:var(--red); cursor:pointer; font-family:'Inter',sans-serif; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:1px; }
+.sol-btn:hover { text-decoration:underline; }
+.solution { padding:0 22px 18px; display:none; }
+.solution.visible { display:block; }
+.sol-content { background:var(--surface); border:1px solid var(--border); padding:16px 18px; font-size:14px; line-height:1.8; color:var(--text2); }
+.sol-content strong { color:var(--text); }
+.step { margin-bottom:6px; }
+.answer { color:var(--green); font-weight:700; }
+
+/* Complete Button */
+.complete-btn { display:block; width:100%; padding:14px; border:1px solid var(--green); background:var(--green-light); color:var(--green); font-family:'Inter',sans-serif; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:2px; cursor:pointer; margin-top:36px; transition: all 0.15s; }
+.complete-btn:hover { background:var(--green); color:white; }
+
+/* Completion banner */
+.completion-banner { border:1px solid var(--green); background:var(--green-light); padding:28px; text-align:center; margin-bottom:28px; }
+.completion-banner h3 { font-family:'Playfair Display',serif; font-size:22px; color:var(--green); margin-bottom:4px; }
+.completion-banner p { color:var(--text2); font-size:14px; }
+
+/* Responsive */
+@media(max-width:640px) { .container{padding:0 16px;} .dash-title{font-size:32px;} .section-title{font-size:26px;} .topbar{padding:10px 16px;} }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-left">MIE 359</div>
+  <div class="topbar-center">Organization Design — Midterm Review</div>
+  <div class="timer-box">
+    <div class="timer" id="timer">2:00:00</div>
+    <button class="timer-btn" id="timerBtn" onclick="toggleTimer()">Start</button>
+    <button class="timer-btn" onclick="resetTimer()">Reset</button>
+  </div>
+</div>
+<div class="progress-strip"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+<div class="container">
+  <div id="dashboard" class="dashboard"></div>
+  <div id="moduleContainer" class="module-view"></div>
+</div>
+<script>
+// ═══════════ TIMER ═══════════
+let timerSeconds=7200,timerRunning=false,timerInterval=null;
+function toggleTimer(){if(timerRunning){clearInterval(timerInterval);timerRunning=false;document.getElementById('timerBtn').textContent='Resume';}else{timerInterval=setInterval(()=>{timerSeconds--;if(timerSeconds<=0){clearInterval(timerInterval);timerSeconds=0;}updateTimerDisplay();},1000);timerRunning=true;document.getElementById('timerBtn').textContent='Pause';}}
+function resetTimer(){clearInterval(timerInterval);timerSeconds=7200;timerRunning=false;document.getElementById('timerBtn').textContent='Start';updateTimerDisplay();}
+function updateTimerDisplay(){const h=Math.floor(timerSeconds/3600),m=Math.floor((timerSeconds%3600)/60),s=timerSeconds%60;const el=document.getElementById('timer');el.textContent=`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;el.className='timer'+(timerSeconds<600?' danger':timerSeconds<1800?' warning':'');}
+
+// ═══════════ STATE ═══════════
+let completedModules=new Set(), currentModule=-1;
+function updateProgress(){document.getElementById('progressFill').style.width=(completedModules.size/modules.length)*100+'%';}
+
+// ═══════════════════════════════════════════════════════
+// MODULE DATA — MIE 359 ORGANIZATION DESIGN
+// ═══════════════════════════════════════════════════════
+const modules=[
+
+// ─────────── MODULE 1: ORG DEFINITION & THEORY ───────────
+{
+  title:"Organization Definition & Theory",
+  time:"12 min", pts:"Foundational", icon:"m1", iconText:"01",
+  concepts:[
+    {title:"What Is an Organization?",html:`<p>An <strong>organization</strong> is a <strong>social entity</strong> that is <strong>goal-directed</strong>, designed as a <strong>deliberately structured and coordinated activity system</strong>, and <strong>linked to the external environment</strong>.</p>
+    <p style="margin-top:8px">Four defining elements:</p>
+    <ol><li><strong>Social entities</strong> — composed of people and their relationships</li>
+    <li><strong>Goal-directed</strong> — exist to serve a purpose</li>
+    <li><strong>Deliberately structured</strong> — division of labour and coordination mechanisms</li>
+    <li><strong>Linked to external environment</strong> — respond to and shape their context</li></ol>`},
+
+    {title:"Evolution of Organizational Theory",html:`<p><strong>Scientific Management (Taylor, ~1900s)</strong> — Studied workers like machines; optimized physical movements via time-and-motion studies. Workers felt dehumanized → resistance.</p>
+    <p><strong>Administrative Principles (Fayol)</strong> — Studied the <em>organization as a whole</em>. Introduced unity of command, division of work, and scalar chain of authority.</p>
+    <p><strong>Hawthorne Studies</strong> — Key finding: almost any change to working conditions improved productivity — not because of the physical changes, but because workers responded to <strong>the attention they were receiving</strong>. Shifted theory toward motivation, leadership, and HR.</p>
+    <p><strong>Bureaucratic Organizations (Weber)</strong> — Rules should depend on rational-legal authority, not on who holds the position. Hierarchy, specialization, formal rules, and impersonality.</p>`},
+
+    {title:"Classical → Contemporary Shift",html:`<p><strong>Classical:</strong> Organizations are well-oiled machines with principles and rules for everything.</p>
+    <p><strong>Contemporary:</strong> Organizations are decentralized structures requiring <strong>collaboration, information sharing, and adaptability</strong>. This is the <strong>Learning Organization</strong> paradigm.</p>
+    <p style="margin-top:8px"><strong>Five transformations:</strong></p>
+    <ol><li>Vertical → <strong>Horizontal</strong> structure</li>
+    <li>Routine tasks → <strong>Empowered roles</strong></li>
+    <li>Formal control → <strong>Shared information</strong></li>
+    <li>Competitive → <strong>Collaborative</strong> strategy</li>
+    <li>Rigid → <strong>Adaptive</strong> culture</li></ol>`},
+
+    {title:"Modern Challenges",html:`<p>Five evolving challenges requiring new frameworks:</p>
+    <ul><li><strong>Globalization</strong> — distributed operations across the globe</li>
+    <li><strong>Ethics & Social Responsibility</strong> — scandals demand accountability</li>
+    <li><strong>Speed of Responsiveness</strong> — less stable environment, faster product cycles</li>
+    <li><strong>Digital Workplace</strong> — tech transforms how work is done</li>
+    <li><strong>Diversity</strong> — changing demographics challenge culture maintenance</li></ul>`}
+  ],
+  problems:[
+    {type:"short",label:"Question 1",text:"What was the key finding of the Hawthorne Studies, and why did it shift organizational theory?",
+    solution:`<div class="step"><strong>Key finding:</strong> Almost any change to working conditions improved productivity — not because of the physical changes, but because workers responded to the <strong>attention they were receiving</strong>.</div><div class="step" style="margin-top:6px"><strong>Why it shifted theory:</strong> It moved organizational thinking from a purely mechanistic view (Scientific Management — treating workers like machines) toward understanding the <strong>human element</strong>: motivation, leadership, and HR management became recognized as critical to productivity. This opened the door to the Human Relations movement.</div>`},
+    {type:"short",label:"Question 2",text:"Name the five transformations characterizing the shift from classical to contemporary organizations. What paradigm do they describe?",
+    solution:`<div class="step"><strong>Five transformations:</strong></div><div class="step">1. Vertical → Horizontal structure</div><div class="step">2. Routine tasks → Empowered roles</div><div class="step">3. Formal control → Shared information</div><div class="step">4. Competitive → Collaborative strategy</div><div class="step">5. Rigid → Adaptive culture</div><div class="step" style="margin-top:6px">These describe the shift toward the <strong>Learning Organization</strong> paradigm — decentralized structures emphasizing collaboration, information sharing, and adaptability.</div>`}
+  ]
+},
+
+// ─────────── MODULE 2: STRUCTURE ───────────
+{
+  title:"Organizational Structure",
+  time:"15 min", pts:"Core Framework", icon:"m2", iconText:"02",
+  concepts:[
+    {title:"Five Design Variables",html:`<table class="sol-table">
+    <tr><th>Variable</th><th>Definition</th><th>Key Trade-off</th></tr>
+    <tr><td><strong>Division of Labour</strong></td><td>How work is divided into distinct tasks (specialization)</td><td>Expert performance vs. coordination needs & worker alienation</td></tr>
+    <tr><td><strong>Shape</strong></td><td>Height (# of management layers) and span of control (# direct reports)</td><td>Tall/narrow = micromanagement vs. Flat/wide = disconnection from front-line</td></tr>
+    <tr><td><strong>Decision-Making</strong></td><td>Level of hierarchy with authority to decide</td><td>Centralized = consistency but less flexibility vs. Decentralized = better-informed but inconsistent</td></tr>
+    <tr><td><strong>Grouping</strong></td><td>Structural configuration (functional, divisional, matrix)</td><td>Specialization vs. coordination across products/regions</td></tr>
+    <tr><td><strong>Collaboration</strong></td><td>The 3 C's: Communication, Coordination, Cooperation</td><td>5 coordination mechanisms (below)</td></tr>
+    </table>`},
+
+    {title:"Five Coordination Mechanisms",html:`<div class="formula-box">1. Mutual adjustment — informal communication between workers<br>2. Direct supervision — one person takes responsibility for others' work<br>3. Standardization of work processes — how work is to be done<br>4. Standardization of outputs — what the result should look like<br>5. Standardization of skills — what training/qualifications workers need</div>`},
+
+    {title:"Structural Configurations",html:`<table class="sol-table">
+    <tr><th>Structure</th><th>Grouped By</th><th>Strengths</th><th>Weaknesses</th></tr>
+    <tr><td><strong>Simple</strong></td><td>Owner handles all</td><td>Innovation, intensity of incentives, integration across functions</td><td>Limited strategic capacity, lacks consistency, not scalable</td></tr>
+    <tr><td><strong>Functional</strong></td><td>Job function (R&D, Mfg, Mkt…)</td><td>Technical excellence, career paths for specialists, consistency</td><td>Silos between functions, slow cross-functional coordination, power struggles</td></tr>
+    <tr><td><strong>Divisional</strong></td><td>Output / product / region</td><td>Client focus, scalability, robustness (problems isolated), generalist paths</td><td>Loss of specialization, duplication of resources, harder specialist communication</td></tr>
+    <tr><td><strong>Matrix</strong></td><td>Both function AND output</td><td>Captures strengths of both functional & divisional</td><td>Role confusion, dual authority, admin costs, instability</td></tr>
+    </table>`},
+
+    {title:"Apple's Restructuring",type:"case",html:`<p><strong>Original:</strong> Divisional structure (general managers per product line).</p>
+    <p><strong>Jobs' problem:</strong> Divisional leaders focused on profit/cost per product area instead of innovation.</p>
+    <p><strong>Jobs' solution:</strong> Changed to <strong>functional grouping</strong> — domain experts in each function become leads and make decisions. Justified by the rapid rate of technological change.</p>
+    <p><strong>Risk:</strong> Power struggle between different functional goals; could have failed. Apple's success depended on strong cross-functional coordination from the top.</p>`},
+
+    {title:"Real orgs rarely match clean structures",type:"trap",html:`<p>Organizations rarely match these models perfectly. Hybrid structures and organic combinations are common. These are <strong>analytical tools</strong>, not exact blueprints. On the exam, acknowledge this when applying frameworks.</p>`}
+  ],
+  problems:[
+    {type:"short",label:"Question 1",text:"Why did Steve Jobs move Apple from a divisional to a functional structure? What were the trade-offs?",
+    solution:`<div class="step"><strong>Why:</strong> Jobs believed divisional structure caused general managers to focus on <strong>profit and cost per product line</strong> rather than innovation. Functional structure puts domain experts (design, engineering, marketing) in charge, so decisions are informed by deep functional expertise. The rapid pace of technological change demanded this depth.</div><div class="step" style="margin-top:6px"><strong>Trade-offs:</strong> Potential power struggles between functional departments with competing goals. Harder to coordinate across functions without product-focused managers. Risk of siloed thinking if not managed with strong top-level integration.</div>`},
+    {type:"short",label:"Question 2",text:"What is a matrix structure? What is its key advantage and biggest weakness?",
+    solution:`<div class="step">A matrix structure groups staff by <strong>both function AND output/product</strong>. Employees report to both a functional manager and a product/project manager (dual authority).</div><div class="step" style="margin-top:6px"><strong>Key advantage:</strong> Captures strengths of both functional (technical excellence) and divisional (client focus) structures simultaneously.</div><div class="step"><strong>Biggest weakness:</strong> Role confusion and priority conflicts from dual authority, significant administrative overhead, and potential instability in the work environment.</div>`}
+  ]
+},
+
+// ─────────── MODULE 3: MISSION, VALUES, GOALS, STRATEGY ───────────
+{
+  title:"Mission, Values, Goals & Strategy",
+  time:"12 min", pts:"Core Framework", icon:"m3", iconText:"03",
+  concepts:[
+    {title:"Goal Hierarchy",html:`<p>A <strong>goal</strong> is a "desirable state in the future." Organizations have goals at multiple levels:</p>
+    <p style="margin-top:8px"><strong>High-Level Goals</strong> (vague, aspirational, stationary, used for marketing/reputation):</p>
+    <ul><li><strong>Mission</strong> — The official goal. What the org does and wishes to accomplish now.</li>
+    <li><strong>Vision</strong> — The envisioned future. What the org aspires to become. More abstract and idealistic.</li>
+    <li><strong>Values</strong> — Core beliefs that (should) govern the choices the organization makes.</li></ul>
+    <p style="margin-top:8px"><strong>Operative Goals</strong> — Specific, short-term, measurable outcomes related to actual operating procedures and primary tasks. These are <strong>actionable</strong>.</p>`},
+
+    {title:"Key Distinction: Mission vs. Vision",type:"tip",html:`<p><strong>Mission</strong> = what the org does now (present focus).</p>
+    <p><strong>Vision</strong> = where the org wants to go (future-oriented aspiration).</p>
+    <p><strong>Values</strong> = how the org behaves along the way.</p>
+    <p style="margin-top:6px">High-level goals are intentionally vague — they serve marketing and reputation purposes, are meant to be stationary over time, and need to encompass the full range of organizational activities.</p>`},
+
+    {title:"How Goals Shape Organization Design",html:`<p>Goals fundamentally drive structure — different goals require different designs:</p>
+    <ul><li><strong>Efficiency goals</strong> → Centralized, mechanistic structure; formalization and standardization</li>
+    <li><strong>Innovation goals</strong> → Decentralized, organic structure; flexibility and experimentation</li>
+    <li><strong>Growth goals</strong> → Scalable structures; emphasis on systems and processes</li></ul>
+    <p style="margin-top:8px">Goals shape: span of control, hierarchy levels, formalization, specialization, coordination mechanisms, and decision authority.</p>
+    <p style="margin-top:6px"><strong>Strategic alignment cascade:</strong> Organizational goals → functional/divisional goals → team goals → individual objectives. Misalignment at any level causes dysfunction.</p>`},
+
+    {title:"Costco — Culture Through Goals",type:"case",html:`<p>CEO Jim Sinegal secured Calvin Klein jeans at $22.99/pair (normal wholesale: $29.99). Instead of marking up to maximize profit, he passed savings to customers.</p>
+    <p><strong>Sinegal's philosophy:</strong> "We pass the savings on to the customer, every time. Do you know how tempting it is to make another $7 on a pair? But once you do it, it's like taking heroin."</p>
+    <p>This illustrates how <strong>goals reflect organizational values</strong>. Costco's "Customers &gt; Profit" goal drives a culture of passion, integrity, and motivation.</p>`}
+  ],
+  problems:[
+    {type:"short",label:"Question 1",text:"Explain the difference between mission, vision, and operative goals. Why are high-level goals intentionally vague?",
+    solution:`<div class="step"><strong>Mission:</strong> Official goal describing the organization's purpose, scope, and what it seeks to achieve right now.</div><div class="step"><strong>Vision:</strong> Idealistic future the organization aspires to create — more abstract, future-oriented.</div><div class="step"><strong>Operative goals:</strong> Specific, measurable outcomes tied to actual operating procedures and primary tasks — these are actionable.</div><div class="step" style="margin-top:6px"><strong>Why vague?</strong> High-level goals serve marketing and reputation purposes, are meant to be relatively stationary over time, and need to be broad enough to encompass the full range of organizational activities. They inspire but are not directly actionable — that's the role of operative goals.</div>`},
+    {type:"short",label:"Question 2",text:"How do efficiency goals and innovation goals lead to different organizational structures?",
+    solution:`<div class="step"><strong>Efficiency goals</strong> → centralized, mechanistic structure with high formalization and standardization. Decisions flow from the top, processes are documented, and consistency is prioritized. Narrower spans of control for routine work.</div><div class="step" style="margin-top:6px"><strong>Innovation goals</strong> → decentralized, organic structure with low formalization and high flexibility. Decision-making is distributed, experimentation is encouraged, and cross-functional collaboration is critical. Broader spans of control, fewer hierarchy levels.</div><div class="step" style="margin-top:6px">This is because goals determine what work needs to be done, and the nature of that work determines how to best divide labour and coordinate efforts.</div>`}
+  ]
+},
+
+// ─────────── MODULE 4: LIFECYCLE ───────────
+{
+  title:"Technology & Organizational Lifecycle",
+  time:"15 min", pts:"Core Framework", icon:"m4", iconText:"04",
+  concepts:[
+    {title:"Four Lifecycle Stages",html:`<table class="sol-table">
+    <tr><th>Stage</th><th>Goal</th><th>Structure</th><th>Innovation Source</th><th>Management Style</th></tr>
+    <tr><td><strong>1. Entrepreneurial</strong></td><td>Survival</td><td>Informal, one-person show</td><td>Owner-manager</td><td>Individualistic, entrepreneurial</td></tr>
+    <tr><td><strong>2. Collectivity</strong></td><td>Growth</td><td>Mostly informal, some procedures</td><td>Employees & managers</td><td>Charismatic, direction-giving</td></tr>
+    <tr><td><strong>3. Formalization</strong></td><td>Internal stability</td><td>Formal procedures, division of labor, new specialties</td><td>Separate innovation group</td><td>Delegation with control</td></tr>
+    <tr><td><strong>4. Elaboration</strong></td><td>Reputation</td><td>Teamwork within bureaucracy, small-company thinking</td><td>Institutionalized R&D</td><td>Team approach, attack bureaucracy</td></tr>
+    </table>`},
+
+    {title:"Crisis at Each Transition",html:`<ul><li><strong>Stage 1 → 2:</strong> <span class="highlight">Need for Leadership</span> — Founder becomes overloaded; unclear chain of command; must transition to structured management.</li>
+    <li><strong>Stage 2 → 3:</strong> <span class="highlight">Need for Delegation with Control</span> — Org too large for informal management; need formal structures while preserving entrepreneurial culture.</li>
+    <li><strong>Stage 3 → 4:</strong> <span class="highlight">Too Much Red Tape</span> — Proliferation of systems strangles middle management; org seems too complex to manage through formal programs alone.</li>
+    <li><strong>Stage 4 → Decline or Revitalization:</strong> <span class="highlight">Need for Revitalization</span> — Org may lose alignment with environment; must streamline and innovate or face decline.</li></ul>`},
+
+    {title:"Red Tape",type:"trap",html:`<p><strong>Red Tape</strong> = excessive regulation or rigid conformity to formal rules that hinders action. Manifests as: proliferation of systems that strangle middle-level executives, political barriers, inability to get things done, and excessive complexity. This is the hallmark crisis of Stage 3 → 4 transition.</p>`},
+
+    {title:"Bureaucracy Level Across Stages",html:`<div class="formula-box">Stage 1: Non-bureaucratic → Stage 2: Pre-bureaucratic → Stage 3: Bureaucratic → Stage 4: Very Bureaucratic</div>
+    <p style="margin-top:8px">Products evolve: Single product → Major product + variations → Line of products → Multiple product lines.</p>
+    <p>Reward systems evolve: Personal/paternalistic → Personal/contribution → Impersonal/formalized → Extensive/tailored per department.</p>`}
+  ],
+  problems:[
+    {type:"short",label:"Question 1",text:"Describe the four stages of the organizational life cycle and the crisis associated with each transition.",
+    solution:`<div class="step"><strong>1. Entrepreneurial:</strong> Informal, founder-driven, goal is survival. <em>Crisis:</em> Need for leadership — founder becomes overloaded, can't make all decisions.</div><div class="step"><strong>2. Collectivity:</strong> Growing, some procedures, charismatic leadership, goal is growth. <em>Crisis:</em> Need for delegation with control — org outgrows informal management.</div><div class="step"><strong>3. Formalization:</strong> Formal procedures, division of labor, new specialties, goal is internal stability. <em>Crisis:</em> Too much red tape — bureaucratic systems strangle middle management.</div><div class="step"><strong>4. Elaboration:</strong> Teamwork within bureaucracy, multiple product lines, goal is reputation. <em>Crisis:</em> Need for revitalization to avoid decline — org becomes slow and misaligned with environment.</div>`},
+    {type:"short",label:"Question 2",text:"How does innovation change across lifecycle stages?",
+    solution:`<div class="step"><strong>Stage 1:</strong> Innovation comes directly from the owner-manager (informal, personal).</div><div class="step"><strong>Stage 2:</strong> Broadens to employees and managers collaboratively.</div><div class="step"><strong>Stage 3:</strong> Innovation becomes siloed in a separate innovation group as the org formalizes.</div><div class="step"><strong>Stage 4:</strong> Handled by institutionalized R&D departments.</div><div class="step" style="margin-top:6px">The trend: innovation moves from informal/personal to increasingly formal/institutional as the org grows. This is both necessary (scale) and risky (bureaucratization can stifle creativity).</div>`}
+  ]
+},
+
+// ─────────── MODULE 5: BUREAUCRACY ───────────
+{
+  title:"Bureaucracy",
+  time:"12 min", pts:"High-Yield", icon:"m5", iconText:"05",
+  concepts:[
+    {title:"Weber's Model of Bureaucracy",html:`<p>Max Weber defined bureaucracy as "rule by desks or offices." His ideal-type has six characteristics:</p>
+    <ol><li><strong>Hierarchy of authority</strong> — clear chain of command</li>
+    <li><strong>Division of labor</strong> — specialization of tasks</li>
+    <li><strong>Formal rules and procedures</strong> — standardized processes</li>
+    <li><strong>Impersonality</strong> — decisions based on rules, not personal relationships</li>
+    <li><strong>Formal qualifications</strong> — selection based on technical competence</li>
+    <li><strong>Written documentation</strong> — record-keeping and archives</li></ol>`},
+
+    {title:"Benefits of Bureaucracy",html:`<ul><li><strong>HR & personnel:</strong> Stanford study of 200 startups found companies with bureaucratic HR were ~40% less likely to fail and ~40% more likely to go public</li>
+    <li><strong>Protection against discrimination:</strong> Without structure, it's more harmful to marginalized people — informal hiring leads to homophily</li>
+    <li><strong>Predictability:</strong> Activities performed consistently and routinely</li>
+    <li><strong>Prevents power abuses:</strong> Guards against favouritism and nepotism</li>
+    <li><strong>Process documentation:</strong> Helps diagnose problems and maintain organizational memory</li></ul>`},
+
+    {title:"Criticisms of Bureaucracy",html:`<ul><li>Slow decision-making and rigid conformity</li>
+    <li>Strangles innovation and middle management</li>
+    <li>Worker alienation and dehumanization</li>
+    <li>Political barriers to getting things done</li>
+    <li>Excessive complexity; can become self-perpetuating</li></ul>`},
+
+    {title:"GitHub — Consequence of No Bureaucracy",type:"case",html:`<p>GitHub was founded in 2008 but didn't hire a senior HR executive until <strong>2014</strong> — a 6-year gap. When engineer Julie Ann Horvath experienced bullying and disrespect, there were no formal channels to report misbehavior.</p>
+    <p>CEO Chris Wanstrath admitted: "Our rapid growth left the leadership team woefully unprepared to properly handle these types of situations."</p>
+    <p><strong>Key quote (Horvath):</strong> "If there is no structure, that's actually more harmful to marginalized people."</p>
+    <p><strong>PayScale data:</strong> Tech startups with ≤100 employees have <strong>half</strong> as many HR professionals as same-sized companies in other industries.</p>`},
+
+    {title:"Stanford Study: Counterintuitive Finding",type:"tip",html:`<p>Study of 200 Silicon Valley startups: nearly 50% left HR tasks to employees, only 6.6% had formal personnel management. But the companies <strong>with</strong> bureaucratic HR departments were ~40% less likely to fail and ~40% more likely to go public.</p>
+    <p><strong>Baron & Hannan's conclusion:</strong> "Organization building is not a secondary diversion from the 'real' work of launching a high-tech start-up. It might well prove to be the main event."</p>`},
+
+    {title:"Haier — Overcoming Bureaucracy at Scale",type:"case",html:`<p>Chinese manufacturing giant (owns GE), 100,000+ employees. Organized into <strong>thousands of microenterprises</strong> that respond directly to user needs. Eliminated hierarchy and 12,000+ middle managers. Reduced HR from 860 employees to 11 via shared services platform.</p>
+    <p>Demonstrates that Stage 4 organizations can maintain entrepreneurial instincts by <strong>attacking bureaucracy from within</strong>.</p>`}
+  ],
+  problems:[
+    {type:"short",label:"Question 1",text:"The Stanford study found a counterintuitive relationship between bureaucracy and startup success. What was it, and why does it matter?",
+    solution:`<div class="step"><strong>Finding:</strong> Companies with bureaucratic personnel departments were ~40% less likely to fail and ~40% more likely to go public than the norm.</div><div class="step" style="margin-top:6px"><strong>Why counterintuitive:</strong> Silicon Valley culture views bureaucracy as the enemy of speed and innovation. Facebook's motto was "Move fast and break things." Yet the data showed that investing in organizational structure — specifically HR — was one of the strongest predictors of startup success.</div><div class="step" style="margin-top:6px"><strong>Why it matters:</strong> It challenges the prevailing tech industry bias against formal processes. The researchers concluded that organization building itself is a critical activity, not a distraction from "real" work.</div>`},
+    {type:"short",label:"Question 2",text:"Using the GitHub case, explain why lack of bureaucracy can harm marginalized employees.",
+    solution:`<div class="step">GitHub operated for 6 years without formal HR structures. When engineer Julie Ann Horvath experienced bullying:</div><div class="step">1. <strong>No formal channels</strong> existed to report misbehavior or seek resolution</div><div class="step">2. Without formal processes, <strong>hiring relied on "culture fit"</strong> which leads to homophily — people hire those similar to themselves, making it harder to diversify</div><div class="step">3. <strong>Benefits and protections</strong> for employees went ignored</div><div class="step" style="margin-top:6px">As Horvath stated: "If there is no structure, that's actually more harmful to marginalized people." Formal bureaucratic processes (grievance procedures, documented policies, HR oversight) provide accountability structures that protect vulnerable employees.</div>`}
+  ]
+},
+
+// ─────────── MODULE 6: CULTURE ───────────
+{
+  title:"Organizational Culture",
+  time:"15 min", pts:"High-Yield", icon:"m6", iconText:"06",
+  concepts:[
+    {title:"Definition",html:`<p><strong>Organizational Culture</strong> = a shared set of assumptions, values, beliefs, and norms that guide behavior. It shapes how people think, decide, and interact.</p>
+    <p style="margin-top:6px"><strong>"Culture isn't the most important thing — it's the only thing."</strong></p>`},
+
+    {title:"Schein's Three-Level Model",html:`<ul><li><strong>Level 1 — Artifacts</strong> (visible): Physical environment, dress codes, org charts, language/jargon, technology used</li>
+    <li><strong>Level 2 — Espoused Values</strong>: What the organization <em>says</em> it believes (mission statements, official goals)</li>
+    <li><strong>Level 3 — Basic Assumptions</strong> (deepest): Unconscious, taken-for-granted beliefs about people and work; very difficult to change</li></ul>
+    <p style="margin-top:8px"><strong>Important:</strong> There can be a significant gap between espoused values (Level 2) and actual underlying assumptions (Level 3). This gap is where culture problems hide.</p>`},
+
+    {title:"Cameron & Quinn's Competing Values Framework",html:`<p>Two dimensions: <strong>Flexibility vs. Control</strong> (vertical) and <strong>Internal vs. External Focus</strong> (horizontal). Creates four culture types:</p>
+    <table class="sol-table">
+    <tr><th>Culture</th><th>Focus</th><th>Key Traits</th><th>Success =</th></tr>
+    <tr><td><strong>Clan</strong></td><td>Internal + Flexibility</td><td>Collaboration, teamwork, family-like, mentoring</td><td>Employee satisfaction</td></tr>
+    <tr><td><strong>Adhocracy</strong></td><td>External + Flexibility</td><td>Innovation, risk-taking, entrepreneurial, visionary</td><td>Innovative products</td></tr>
+    <tr><td><strong>Hierarchy</strong></td><td>Internal + Control</td><td>Stability, order, consistency, coordination</td><td>Reliability, efficiency</td></tr>
+    <tr><td><strong>Market</strong></td><td>External + Control</td><td>Results, competition, performance, decisiveness</td><td>Market share, profits</td></tr>
+    </table>`},
+
+    {title:"Observable Culture Indicators",html:`<ul><li><strong>Rites & Ceremonies</strong> — formal activities dramatizing organizational values (awards, orientations)</li>
+    <li><strong>Stories</strong> — narratives about past events that convey lessons and socialize new members</li>
+    <li><strong>Symbols</strong> — physical or behavioral items representing deeper meanings (logos, office design)</li>
+    <li><strong>Language</strong> — organization-specific jargon creating in-group identity</li></ul>
+    <p style="margin-top:6px"><strong>Unobservable:</strong> Deep assumptions, core beliefs about people and work. Require deeper investigation to uncover.</p>`},
+
+    {title:"What Shapes Culture?",html:`<ul><li><strong>Goals</strong> — reflect what orgs value (Costco: customers > profit)</li>
+    <li><strong>Lifecycle stage</strong> — early = little explicit culture thought; later = formalization needed</li>
+    <li><strong>Structure</strong> — flat/decentralized → open culture; functional/divisional with little cross-pollination → subcultures develop; matrix prevents subcultures</li>
+    <li><strong>Founders' beliefs</strong> — heavily influence initial culture; become "the way we do things here"</li></ul>`},
+
+    {title:"Culture Fit — A Naive Concept",type:"trap",html:`<p>"Culture fit" risks promoting homogeneity and excluding diverse candidates. Instead, evaluate fit for: company environment (remote? collaborative?), work style (feedback culture? risk-taking?), company values (transparency? bluntness?), and management style (autonomy vs. direction?).</p>
+    <p style="margin-top:6px"><strong>Diversity nudges</strong> help recruiters achieve diverse slates with real-time metrics when search results show imbalanced gender ratios (&lt;45%).</p>`}
+  ],
+  problems:[
+    {type:"short",label:"Question 1",text:"Using the Competing Values Framework, contrast Clan and Market cultures. When is each most effective?",
+    solution:`<div class="step"><strong>Clan (internal + flexibility):</strong> Emphasizes collaboration, teamwork, family-like bonds. Mentoring leadership. Success = employee satisfaction. Values loyalty, tradition, commitment.</div><div class="step"><strong>Market (external + control):</strong> Emphasizes results, competition, performance. Decisive leadership. Success = market share and profits. Values winning, efficiency.</div><div class="step" style="margin-top:6px"><strong>Clan effective:</strong> Organizations depending on employee loyalty and long-term development (healthcare, education, family businesses).</div><div class="step"><strong>Market effective:</strong> Intensely competitive industries where winning market share is paramount (investment banking, high-performance sales).</div>`},
+    {type:"short",label:"Question 2",text:"How does organizational structure influence culture development?",
+    solution:`<div class="step">In <strong>functional or divisional structures</strong> with little cross-functional interaction, individual <strong>subcultures</strong> develop within each group — engineers develop norms distinct from marketing.</div><div class="step">In <strong>matrix structures</strong>, dual reporting forces cross-functional collaboration, which <strong>prevents isolated subcultures</strong> and creates a more integrated organizational culture.</div><div class="step"><strong>Flat, decentralized</strong> organizations promote open cultures valuing transparency and sharing. <strong>Centralized</strong> structures develop more hierarchical cultures.</div><div class="step" style="margin-top:6px">Structure is not just a box on an org chart — it actively shapes the cultural environment employees experience.</div>`}
+  ]
+},
+
+// ─────────── MODULE 7: INTER-ORG RELATIONSHIPS ───────────
+{
+  title:"Inter-Organizational Relationships",
+  time:"12 min", pts:"Framework", icon:"m7", iconText:"07",
+  concepts:[
+    {title:"Types of Relationships",html:`<p>Organizations exist within networks and form relationships along a spectrum:</p>
+    <ul><li><strong>Transactional</strong> — arms-length, market-based exchanges</li>
+    <li><strong>Contractual</strong> — formal agreements with specified terms</li>
+    <li><strong>Strategic Alliances</strong> — collaborative arrangements for mutual benefit</li>
+    <li><strong>Joint Ventures</strong> — shared ownership and management of a new entity</li>
+    <li><strong>Vertical Integration</strong> — control over supply chain stages (make vs. buy)</li></ul>`},
+
+    {title:"Resource Dependence Theory",html:`<p>Organizations depend on external resources. Relationships form to <strong>reduce uncertainty and secure critical resources</strong>. Power dynamics shaped by resource asymmetries.</p>
+    <p style="margin-top:6px"><strong>Strategies for managing dependencies:</strong></p>
+    <ul><li><strong>Bargaining</strong> — negotiating favorable terms</li>
+    <li><strong>Cooperation</strong> — working jointly toward mutual goals</li>
+    <li><strong>Co-optation</strong> — bringing external stakeholders into decision-making (e.g., adding them to the board)</li>
+    <li><strong>Compliance</strong> — following external demands</li>
+    <li><strong>Adaptation</strong> — modifying operations to fit environment</li></ul>`},
+
+    {title:"Institutional Isomorphism",html:`<p>Organizations in similar environments tend to become <strong>similar over time</strong>. Three mechanisms drive this convergence:</p>
+    <ul><li><strong>Coercive Isomorphism</strong> — pressure from legal/regulatory requirements (e.g., government mandates)</li>
+    <li><strong>Mimetic Isomorphism</strong> — copying successful practices of other organizations, especially under uncertainty</li>
+    <li><strong>Normative Isomorphism</strong> — professional standards and training driving conformity</li></ul>`},
+
+    {title:"Network Concepts",html:`<ul><li><strong>Network Density</strong> — degree to which orgs in a network are connected</li>
+    <li><strong>Network Centrality</strong> — importance of an org's position</li>
+    <li><strong>Bridging</strong> — connections between otherwise unconnected groups (structural holes)</li>
+    <li><strong>Clustering</strong> — groups of closely connected organizations</li></ul>`}
+  ],
+  problems:[
+    {type:"short",label:"Question 1",text:"Explain the three types of institutional isomorphism with an example of each.",
+    solution:`<div class="step"><strong>1. Coercive:</strong> Legal or regulatory pressure forces organizations to conform. <em>Example:</em> All banks must follow the same regulatory reporting standards imposed by government.</div><div class="step"><strong>2. Mimetic:</strong> Organizations copy successful peers, especially under uncertainty. <em>Example:</em> Many tech companies adopted open-office plans after seeing Google's success with them.</div><div class="step"><strong>3. Normative:</strong> Professional standards and training create similar practices. <em>Example:</em> Accounting firms operate similarly because accountants share the same professional certifications and training.</div><div class="step" style="margin-top:6px">All three mechanisms explain why organizations in the same field tend to look and act alike over time — even if they start with very different approaches.</div>`}
+  ]
+},
+
+// ─────────── MODULE 8: COMMUNICATION ───────────
+{
+  title:"Communication",
+  time:"10 min", pts:"Framework", icon:"m8", iconText:"08",
+  concepts:[
+    {title:"Communication Flows",html:`<ul><li><strong>Downward ↓</strong> — Management to employees: directives, policies, performance feedback, org news</li>
+    <li><strong>Upward ↑</strong> — Employees to management: feedback, suggestions, problem reporting, status updates</li>
+    <li><strong>Horizontal ↔</strong> — Between peers/departments: coordination, collaboration, information sharing</li></ul>`},
+
+    {title:"Formal vs. Informal Channels",html:`<p><strong>Formal:</strong> Official organizational routes — memos, meetings, presentations, reports. Structured, documented, hierarchical.</p>
+    <p><strong>Informal:</strong> Unofficial routes — casual conversations, grapevine/rumor mill, social gatherings. Faster but less reliable.</p>`},
+
+    {title:"Media Richness Theory",html:`<p>Different communication media vary in capacity to convey information:</p>
+    <ul><li><strong>Rich Media</strong> (face-to-face, video, phone) — support complex, nuanced communication; allow immediate feedback; convey emotional/social cues. Best for <strong>ambiguous or complex messages</strong>.</li>
+    <li><strong>Lean Media</strong> (email, memos, docs) — best for simple, straightforward messages; create permanent records. Less suited for ambiguous topics.</li></ul>
+    <div class="formula-box">Key principle: Match media richness to message complexity and ambiguity.</div>`},
+
+    {title:"Employee Voice & Leader Humor",html:`<p><strong>Employee Voice</strong> = employees speaking up about concerns or suggestions. Requires psychological safety.</p>
+    <p><strong>Leader Humor</strong> = behavior by a leader directed at a subordinate, intended to be amusing. Research finding: leader humor builds psychological safety and closeness, encouraging more open upward communication. Employees are more willing to speak up when leaders use humor appropriately.</p>`},
+
+    {title:"Barriers to Communication",html:`<ul><li><strong>Physical</strong> — distance, noise</li>
+    <li><strong>Semantic</strong> — different interpretations of words</li>
+    <li><strong>Psychological</strong> — emotions, attitudes, perceptions</li>
+    <li><strong>Organizational</strong> — hierarchies, information gatekeeping</li>
+    <li><strong>Cultural</strong> — different norms and values</li></ul>
+    <p style="margin-top:6px"><strong>Overcome with:</strong> Active listening, clarity, feedback mechanisms, multiple channels for important messages, cultural awareness, redundancy.</p>`}
+  ],
+  problems:[
+    {type:"short",label:"Question 1",text:"What is media richness theory? When should you choose rich vs. lean media?",
+    solution:`<div class="step"><strong>Media richness theory:</strong> Communication media vary in their capacity to convey information. Richness is determined by ability to handle multiple cues, enable rapid feedback, and convey emotional nuance.</div><div class="step" style="margin-top:6px"><strong>Rich media</strong> (face-to-face, video) → use for ambiguous, sensitive, or complex messages (delivering bad news, resolving conflicts, brainstorming).</div><div class="step"><strong>Lean media</strong> (email, memos) → use for simple, straightforward messages where a permanent record is useful (scheduling, sharing data, confirming decisions).</div><div class="step" style="margin-top:6px">The key principle: <strong>match media richness to message complexity and ambiguity</strong>.</div>`}
+  ]
+},
+
+// ─────────── MODULE 9: INNOVATION ───────────
+{
+  title:"Innovation",
+  time:"12 min", pts:"High-Yield", icon:"m9", iconText:"09",
+  concepts:[
+    {title:"Types of Innovation",html:`<table class="sol-table">
+    <tr><th>Type</th><th>Description</th></tr>
+    <tr><td><strong>Product</strong></td><td>New or improved products/services. Customer-facing.</td></tr>
+    <tr><td><strong>Process</strong></td><td>Improvements in how work is done. Efficiency & quality.</td></tr>
+    <tr><td><strong>Business Model</strong></td><td>New ways of creating and delivering value.</td></tr>
+    <tr><td><strong>Organizational</strong></td><td>Changes in structure, systems, or management practices.</td></tr>
+    </table>
+    <p style="margin-top:10px"><strong>Incremental</strong> = continuous improvement, low risk, cumulative impact.</p>
+    <p><strong>Radical</strong> = breakthrough, new-to-market, high risk but potentially transformative.</p>`},
+
+    {title:"Sources of Innovation",html:`<p><strong>Steve Jobs:</strong> "Creativity is just having enough dots to connect… creative people are able to do that because they've had more experiences or have thought more about their experiences."</p>
+    <p style="margin-top:8px"><strong>Key principle: diversify your viewpoints.</strong></p>
+    <p style="margin-top:6px"><strong>Internal:</strong> R&D departments, employee suggestions, experimentation, continuous improvement.</p>
+    <p><strong>External:</strong> Customer feedback, supplier innovations, competitor practices, academic/industry research.</p>`},
+
+    {title:"Organizational Ambidexterity",html:`<p>The ability to simultaneously pursue <strong>exploitation</strong> (refining existing products/processes) and <strong>exploration</strong> (creating new ones).</p>
+    <p style="margin-top:6px"><strong>Why critical:</strong> Organizations that focus only on exploitation risk obsolescence. Those that focus only on exploration waste resources and never capitalize on existing strengths.</p>
+    <div class="formula-box">Achieving ambidexterity requires:<br>• Structural separation — dedicated units for each<br>• OR Contextual switching — empowering individuals to balance both</div>`},
+
+    {title:"Organizational Factors Supporting Innovation",html:`<ul><li><strong>Culture:</strong> Risk tolerance, failure acceptance, psychological safety, rewards for ideas, time/resources for experimentation</li>
+    <li><strong>Structure:</strong> Dedicated innovation teams, cross-functional collaboration, flat hierarchies, flexible processes</li>
+    <li><strong>Leadership:</strong> Vision setting, resource allocation, modeling innovative behavior, removing obstacles</li></ul>`},
+
+    {title:"Barriers to Innovation",type:"trap",html:`<ul><li>Organizational inertia and resistance to change</li>
+    <li>Risk aversion and fear of failure</li>
+    <li>Insufficient resources and funding</li>
+    <li>Lack of cross-functional collaboration</li>
+    <li>Short-term performance pressures</li></ul>
+    <p style="margin-top:6px"><strong>Overcome with:</strong> Clear innovation strategy, safe-to-fail environments, dedicated time/resources, cross-functional teams, leadership commitment.</p>`}
+  ],
+  problems:[
+    {type:"short",label:"Question 1",text:"What is organizational ambidexterity and why is it important for innovation?",
+    solution:`<div class="step"><strong>Definition:</strong> The ability to simultaneously pursue exploitation (improving existing products/processes/capabilities) and exploration (creating entirely new products/services/opportunities).</div><div class="step" style="margin-top:6px"><strong>Why important:</strong> Organizations that focus only on exploitation risk becoming obsolete when the market shifts. Those that focus only on exploration waste resources and never capitalize on strengths. Ambidexterity is the central challenge of organizational design for innovation.</div><div class="step" style="margin-top:6px"><strong>How to achieve it:</strong> Structural separation (dedicated units for each) or contextual switching (empowering individuals to balance both within their roles).</div>`}
+  ]
+},
+
+// ─────────── MODULE 10: CASE STUDIES ───────────
+{
+  title:"Case Studies — Integration",
+  time:"15 min", pts:"Exam Application", icon:"m10", iconText:"10",
+  concepts:[
+    {title:"SpaceX Layoffs — Restructuring for Survival",type:"case",html:`<p><strong>Event:</strong> January 2019 — SpaceX laid off ~10% of workforce (~577 positions in Hawthorne) despite a record 21 missions in 2018.</p>
+    <p><strong>Roles cut:</strong> Production managers, avionics technicians, machinists, inventory specialists, propulsion technicians.</p>
+    <p><strong>Rationale:</strong> "SpaceX must become a leaner company" due to "extraordinarily difficult challenges ahead." 2019 projected as lower-cadence year, plus ambitious projects (Crew Dragon, Starship, broadband) requiring capital reallocation.</p>
+    <p><strong>Concepts:</strong> Lifecycle transitions, right-sizing, tension between ambitious vision and operational constraints, founder-led restructuring.</p>`},
+
+    {title:"Reid Hoffman / LinkedIn — Founder vs. Professional CEO",type:"case",html:`<p><strong>The debate:</strong> Classic model (bring in "grey hair") vs. modern view (founders should stay CEO).</p>
+    <p><strong>Ben Horowitz's thesis:</strong> Founding CEOs have 3 advantages: (1) comprehensive knowledge, (2) moral authority, (3) total long-term commitment.</p>
+    <p><strong>Counter-evidence:</strong> Wasserman's study of 460 startups found founders maximized equity value by <em>giving up</em> the CEO position. Less than 25% of CEOs at IPO were founder-CEOs.</p>
+    <p><strong>Reid's experience:</strong> Co-founded LinkedIn 2003. By 2005 (~50 employees), realized job shifted from solving interesting problems to process management. Hired Dan Nye (2007), then Jeff Weiner (2009).</p>
+    <p><strong>Key lesson:</strong> CEO must own both product strategy AND organizational execution — you can't divorce the two.</p>
+    <p style="margin-top:8px"><strong>Four principles for successful transition:</strong></p>
+    <ol><li><strong>Self-realization</strong> — decision must come from founder, not imposed by investors</li>
+    <li><strong>Bring CEO in early</strong> — to shape product/business/culture (co-founder status)</li>
+    <li><strong>Small founding team</strong> — easier to build trusting bonds</li>
+    <li><strong>Prior large-org experience</strong> — bringing scaling skills you lack</li></ol>`},
+
+    {title:"Case Integration Tip",type:"tip",html:`<p>Exam short-answer questions often require you to <strong>connect cases to multiple frameworks</strong>. Practice linking each case to: lifecycle stage, structural design, culture, bureaucracy level, and goal alignment. The strongest answers weave together 2–3 concepts.</p>`}
+  ],
+  problems:[
+    {type:"short",label:"Integration Question 1",text:"A tech startup has grown from 5 to 200 employees in 3 years. The founder still makes all key decisions, there's no HR department, and teams communicate informally. Using lifecycle theory, structural design, and the GitHub case, explain what problems this company likely faces and recommend changes.",
+    solution:`<div class="step"><strong>Lifecycle:</strong> Stuck at the Stage 1→2 transition crisis: <strong>need for leadership</strong>. At 200 employees, the founder can't make all decisions — creates bottlenecks and poor decisions (founder lacks context on every issue).</div><div class="step" style="margin-top:6px"><strong>Bureaucracy (GitHub parallel):</strong> No HR mirrors GitHub's failure — without formal structures, there are no channels for reporting problems, no consistent hiring practices (risking homophily), no formal benefits/policies. The Stanford study shows bureaucratic HR makes companies 40% less likely to fail.</div><div class="step" style="margin-top:6px"><strong>Communication:</strong> Informal communication that worked at 5 people doesn't scale to 200 — information gets lost, decisions aren't documented, coordination breaks down.</div><div class="step" style="margin-top:6px"><strong>Recommendations:</strong></div><div class="step">1. Delegate decision-making — move toward functional structure with empowered department heads</div><div class="step">2. Hire HR immediately</div><div class="step">3. Establish formal communication channels while preserving informal ones</div><div class="step">4. Create basic formalization — SOPs, written policies, performance management</div><div class="step">This is the natural Stage 1 → 2 → 3 progression.</div>`},
+
+    {type:"short",label:"Integration Question 2",text:"Compare how Apple (functional structure) and Haier (microenterprises) approached the trade-off between innovation and organizational efficiency. What does each sacrifice?",
+    solution:`<div class="step"><strong>Apple:</strong> Moved from divisional to functional to prioritize innovation — Jobs believed divisional leaders focused on profit rather than innovation. Functional structure puts domain experts in charge. Apple sacrificed easy cross-product coordination and risked power struggles between departments.</div><div class="step" style="margin-top:6px"><strong>Haier:</strong> Broke a massive organization (100K+ employees) into thousands of microenterprises to recreate entrepreneurial conditions (Stage 1 characteristics) within a Stage 4 company. Sacrificed traditional hierarchy, consistency, and centralized control (eliminated 12,000 middle managers).</div><div class="step" style="margin-top:6px"><strong>Key insight:</strong> Both target innovation through different mechanisms. Apple through deep functional expertise with centralized coordination. Haier through decentralized entrepreneurial autonomy. There is no single "best" structure — it depends on organizational context, goals, and environment.</div>`},
+
+    {type:"short",label:"Integration Question 3",text:"Using concepts from culture, bureaucracy, and communication, explain why a company's espoused values might differ from its actual culture.",
+    solution:`<div class="step"><strong>Schein's model:</strong> Three levels — artifacts (visible), espoused values (stated), basic assumptions (actual deep beliefs). The gap between Level 2 and Level 3 is where culture problems hide.</div><div class="step" style="margin-top:6px"><strong>How the gap forms:</strong></div><div class="step">1. Leaders say one thing but reward another — stated "innovation" values but actual reward systems punish failure</div><div class="step">2. Formal downward communication espouses values, but informal channels (grapevine) reveal the real culture</div><div class="step">3. Without bureaucratic enforcement, espoused values remain aspirational — no formal processes hold people accountable</div><div class="step" style="margin-top:6px"><strong>GitHub example:</strong> Tech industry espouses meritocracy and inclusion, but GitHub's actual culture allowed bullying because no formal structures existed to enforce espoused values. Without upward communication channels, employees couldn't report when behavior diverged from stated values.</div>`},
+
+    {type:"short",label:"Integration Question 4",text:"How do inter-organizational relationships and institutional isomorphism explain why all major tech companies eventually develop similar HR policies?",
+    solution:`<div class="step"><strong>Coercive:</strong> Labor laws, anti-discrimination regulations, and reporting requirements force all companies above a certain size to implement formal HR regardless of cultural preferences.</div><div class="step"><strong>Mimetic:</strong> Under uncertainty (e.g., how to handle rapid growth), companies copy successful peers. After GitHub's crisis became public, many startups likely accelerated HR hiring.</div><div class="step"><strong>Normative:</strong> As tech companies mature, they hire professionally trained HR/legal/management professionals who bring standard practices from their training and previous companies.</div><div class="step" style="margin-top:6px"><strong>Resource dependence:</strong> Companies competing for the same talent pool must offer similar benefits and working conditions. Network effects in inter-org relationships (shared investors, board members, talent pools) further spread similar practices.</div><div class="step" style="margin-top:6px"><strong>Result:</strong> Even companies that start with radically different philosophies converge toward similar structures as they mature through the lifecycle.</div>`}
+  ]
+}
+];
+
+// ═══════════════════════════════════════════
+// RENDER ENGINE
+// ═══════════════════════════════════════════
+function renderDashboard(){
+  currentModule=-1;
+  document.getElementById('moduleContainer').classList.remove('active');
+  let h=`
+  <div class="dash-label">Quick Review Session</div>
+  <h1 class="dash-title">MIE 359 — Organization Design</h1>
+  <p class="dash-sub">Ten modules covering every lecture, framework, and case study — with practice short-answer questions</p>
+  <hr class="divider-thick">
+  <div id="completionSpot"></div>
+  <div class="module-grid">`;
+  modules.forEach((m,i)=>{
+    const done=completedModules.has(i);
+    h+=`<div class="module-row${done?' completed':''}" onclick="goToModule(${i})">
+      <div class="mod-icon ${m.icon}">${m.iconText}</div>
+      <div class="mod-body">
+        <div class="mod-label">Module ${i+1}</div>
+        <div class="mod-title">${m.title}</div>
+        <div class="mod-meta">${m.time} · ${m.concepts.length} concepts · ${m.problems.length} questions</div>
+      </div>
+      ${done?'<div class="mod-check">Done</div>':''}
+      <div class="mod-pts">${m.pts}</div>
+    </div>`;
+  });
+  h+=`</div><div class="diamonds">◆ ◆ ◆</div>
+  <button class="start-btn" onclick="goToModule(${getNextModule()})">Begin ${completedModules.size===modules.length?'Review':'Module '+(getNextModule()+1)} →</button>`;
+  document.getElementById('dashboard').innerHTML=h;
+  document.getElementById('dashboard').style.display='';
+  if(completedModules.size===modules.length){
+    document.getElementById('completionSpot').innerHTML=`<div class="completion-banner"><h3>All Modules Complete</h3><p>You've covered every concept and case study. Go crush the midterm.</p></div>`;
+  }
+}
+
+function getNextModule(){for(let i=0;i<modules.length;i++)if(!completedModules.has(i))return i;return 0;}
+
+function goToModule(idx){
+  currentModule=idx;
+  const m=modules[idx];
+  document.getElementById('dashboard').style.display='none';
+  const c=document.getElementById('moduleContainer');
+  c.classList.add('active');
+  let h=`<div class="mod-header">
+    <button class="back-btn" onclick="renderDashboard()">← Back to Dashboard</button>
+    <div class="section-label">Module ${idx+1}</div>
+    <h2 class="section-title">${m.title}</h2>
+    <div class="section-sub">${m.time} · ${m.pts}</div>
+  </div><hr class="divider-thick">`;
+
+  h+=`<div class="concept-group-label">Key Concepts</div>`;
+  m.concepts.forEach(cc=>{
+    const cls=cc.type==='trap'?'card card-trap':cc.type==='tip'?'card card-tip':cc.type==='case'?'card card-case':'card';
+    const prefix=cc.type==='trap'?'⚠ ':cc.type==='case'?'◆ ':'';
+    h+=`<div class="${cls}"><h4>${prefix}${cc.title}</h4>${cc.html}</div>`;
+  });
+
+  h+=`<div class="diamonds">◆ ◆ ◆</div>`;
+  h+=`<div class="problem-group-label">Practice Questions</div>`;
+  m.problems.forEach((p,pi)=>{
+    const pid=`m${idx}p${pi}`;
+    h+=`<div class="problem" id="${pid}"><div class="problem-header"><div class="p-label">${p.label}</div><div class="p-text">${p.text}</div></div>`;
+    h+=`<div class="sol-toggle"><button class="sol-btn" onclick="toggleSol('${pid}')">Show Answer</button></div>`;
+    h+=`<div class="solution" id="${pid}_sol"><div class="sol-content">${p.solution}</div></div></div>`;
+  });
+
+  const nextIdx=idx+1;
+  const label=nextIdx<modules.length?`Complete & Continue to Module ${nextIdx+1} →`:`Complete — All Done`;
+  h+=`<button class="complete-btn" onclick="completeModule(${idx})">${label}</button>`;
+  c.innerHTML=h;
+  window.scrollTo(0,0);
+}
+
+function toggleSol(pid){
+  const sol=document.getElementById(pid+'_sol'),btn=document.querySelector(`#${pid} .sol-btn`);
+  if(sol.classList.contains('visible')){sol.classList.remove('visible');btn.textContent='Show Answer';}
+  else{sol.classList.add('visible');btn.textContent='Hide Answer';}
+}
+
+function completeModule(idx){
+  completedModules.add(idx);updateProgress();
+  if(idx+1<modules.length)goToModule(idx+1);else renderDashboard();
+}
+
+renderDashboard();
+</script>
+</body>
+</html>
